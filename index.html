@@ -70,7 +70,7 @@
   .kpi.warn::before{background:linear-gradient(90deg,var(--amber),transparent 70%)}
   .kpi h3{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
   .kpi .val{font-size:25px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.15}
-  .kpi .note{font-size:12px;color:var(--muted);margin-top:7px}
+  .kpi .note{font-size:12px;color:var(--muted);margin-top:7px;overflow-wrap:anywhere}
   .nw{white-space:nowrap}
   .kpi .val.blue{color:#93b4ff}
   .kpi .val.amber{color:#fbbf24}
@@ -100,6 +100,8 @@
   .hit{fill:transparent;cursor:pointer}
   .hit:hover + .bar,.bar.hov{opacity:.75}
 
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:16px}
+  .tablewrap table{min-width:560px;margin-top:0}
   table{width:100%;border-collapse:collapse;font-size:13px;margin-top:16px;font-variant-numeric:tabular-nums}
   caption{text-align:left;font-size:12px;color:var(--dim);padding-bottom:8px}
   th,td{padding:9px 10px;text-align:right;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap}
@@ -173,7 +175,7 @@
     </div>
     <details>
       <summary>Voir le détail semaine par semaine</summary>
-      <div id="table-weeks"></div>
+      <div class="tablewrap" id="table-weeks"></div>
     </details>
   </section>
 
@@ -186,7 +188,7 @@
     </div>
     <div id="chart-aging"></div>
     <div class="legend" id="aging-legend"></div>
-    <div id="table-aging"></div>
+    <div class="tablewrap" id="table-aging"></div>
   </section>
 
   <section class="card">
