@@ -92,6 +92,9 @@
   .sw{width:11px;height:11px;border-radius:3px;display:block;flex:0 0 auto}
   .ln{width:20px;height:0;border-top:2px dashed var(--amber);display:block}
   svg{display:block;width:100%;height:auto;overflow:visible;margin-top:12px}
+  /* sur un écran étroit, les graphiques gardent une largeur lisible et défilent */
+  .chartwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  @media(max-width:680px){.chartwrap svg{min-width:520px}}
   .gl{stroke:var(--grid);stroke-width:1}
   .tick{fill:var(--dim);font-size:11px;font-variant-numeric:tabular-nums}
   .halo{paint-order:stroke;stroke:#0b1020;stroke-width:3.5px;stroke-linejoin:round;stroke-linecap:round}
@@ -152,7 +155,7 @@
         <div class="capt">Délai moyen de paiement client, au 30 septembre 2026 (trimestre de 92 jours). Encours du trimestre rapporté au chiffre d'affaires.</div>
       </div>
     </div>
-    <div id="chart-dso"></div>
+    <div class="chartwrap" id="chart-dso"></div>
     <div class="legend">
       <span><em class="sw" style="background:#2563eb"></em>Segment (en jours)</span>
       <span><em class="sw" style="background:#d97706"></em>Segment au-dessus du DSO total</span>
@@ -167,7 +170,7 @@
         <div class="capt">Solde de fin de semaine, du 7 décembre 2026 au 1<sup>er</sup> mars 2027. Solde d'ouverture : 804 766,58 €.</div>
       </div>
     </div>
-    <div id="chart-cash"></div>
+    <div class="chartwrap" id="chart-cash"></div>
     <div class="legend">
       <span><em class="sw" style="background:#2563eb"></em>Solde de fin de semaine</span>
       <span><em class="sw" style="background:#22d3ee;border-radius:50%"></em>Solde d'ouverture</span>
@@ -186,7 +189,7 @@
         <div class="capt">Encours total de 3 196 793,83 € réparti par tranche de retard.</div>
       </div>
     </div>
-    <div id="chart-aging"></div>
+    <div class="chartwrap" id="chart-aging"></div>
     <div class="legend" id="aging-legend"></div>
     <div class="tablewrap" id="table-aging"></div>
   </section>
@@ -198,7 +201,7 @@
         <div class="capt">Position par banque, au 7 décembre 2026.</div>
       </div>
     </div>
-    <div id="chart-banks"></div>
+    <div class="chartwrap" id="chart-banks"></div>
   </section>
 
   <footer>
